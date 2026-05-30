@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Coffetto | Monochrome Coffee — Redefining Ritual</title>
+
+  <!-- Modern Font Stack: Clean, Geometric + Serif Contrast -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap Icons + minimal CSS (grid only) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0B0A0A;
+      color: #EAE4DF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* Unique abstract noise / grain overlay */
+    .grain-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.03;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjciIG51bU9jdGF2ZXM9IjMiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuNiIvPjwvc3ZnPg==');
+      background-repeat: repeat;
+    }
+
+    /* signature grid background */
+    .bg-grid {
+      background-image: linear-gradient(rgba(210, 140, 80, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(210, 140, 80, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141110;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C67A3A;
+      border-radius: 20px;
+    }
+
+    /* Floating orbs (new mood) */
+    .mood-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: -2;
+      pointer-events: none;
+    }
+    .orb-copper {
+      width: 65vw;
+      height: 65vw;
+      background: #A6562A;
+      top: -20vh;
+      right: -30vw;
+      opacity: 0.2;
+    }
+    .orb-charcoal {
+      width: 50vw;
+      height: 50vw;
+      background: #281A12;
+      bottom: -10vh;
+      left: -20vw;
+      opacity: 0.5;
+    }
+
+    /* ---------- NEW NAVIGATION (side / minimal) ---------- */
+    .nav-horizontal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.8rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      mix-blend-mode: difference;
+      backdrop-filter: blur(0px);
+      transition: all 0.4s ease;
+    }
+    .nav-horizontal.scrolled {
+      background: #0A0807cc;
+      backdrop-filter: blur(20px);
+      padding: 1rem 3rem;
+      mix-blend-mode: normal;
+      border-bottom: 1px solid rgba(198, 122, 58, 0.25);
+    }
+    .logo-simple {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.02em;
+      color: #F2E5D8;
+      text-decoration: none;
+    }
+    .logo-simple span {
+      color: #CF7F44;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+    }
+    .nav-links a {
+      color: #ECE3DB;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #E4A16B;
+    }
+    .nav-icon {
+      background: rgba(255,255,240,0.08);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+    .nav-icon:hover {
+      background: #C67A3A;
+      color: #0B0A0A;
+    }
+
+    /* HERO — cinematic split */
+    .hero-split {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+    }
+    .hero-left {
+      padding-right: 3rem;
+    }
+    .badge-fresh {
+      font-size: 0.7rem;
+      background: #C67A3A20;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      width: fit-content;
+      border: 0.5px solid #C67A3A60;
+      backdrop-filter: blur(4px);
+    }
+    .hero-split h1 {
+      font-size: 5rem;
+      font-weight: 700;
+      line-height: 1.05;
+      margin: 1.5rem 0 1rem;
+    }
+    .hero-split p {
+      color: #B8ADA3;
+      max-width: 460px;
+      line-height: 1.5;
+    }
+    .btn-dark-accent {
+      background: #C67A3A;
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      color: #0F0D0C;
+    }
+    .btn-dark-accent:hover {
+      background: #DF8D4C;
+      transform: translateY(-2px);
+    }
+    .btn-outline-light {
+      border: 1px solid rgba(236, 227, 219, 0.5);
+      background: transparent;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      transition: 0.2s;
+    }
+    .hero-right-img {
+      position: relative;
+    }
+    .hero-right-img img {
+      width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 30px 50px -20px black;
+      filter: grayscale(15%) contrast(1.05);
+    }
+    .floating-card {
+      position: absolute;
+      bottom: 30px;
+      right: -20px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(16px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      border-left: 3px solid #C67A3A;
+    }
+
+    /* vertical rhythm sections — new layout blocks */
+    .full-bleed {
+      padding: 100px 5%;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .feature-tile {
+      background: #141111;
+      padding: 2rem;
+      border-radius: 32px;
+      transition: 0.3s;
+      border: 1px solid #26201C;
+    }
+    .feature-tile:hover {
+      border-color: #C67A3A;
+      background: #1C1714;
+      transform: translateY(-5px);
+    }
+
+    /* PRODUCT GALLERY — ASYMMETRIC */
+    .gallery-asym {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .gallery-item {
+      flex: 1 1 280px;
+      background: #100E0C;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.02);
+    }
+    .item-caption {
+      padding: 1.2rem;
+    }
+
+    /* Process timeline — vertical modern */
+    .timeline-modern {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .timeline-step {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #2C221E;
+      padding-bottom: 2rem;
+    }
+    .step-index {
+      font-size: 3rem;
+      font-weight: 800;
+      font-family: 'Inter', sans-serif;
+      color: #C67A3A;
+      opacity: 0.6;
+      min-width: 80px;
+    }
+
+    /* newsletter */
+    .news-wrap {
+      background: #14100E;
+      border-radius: 48px;
+      padding: 3rem;
+    }
+
+    footer {
+      border-top: 1px solid #23201E;
+    }
+    @media (max-width: 992px) {
+      .hero-split h1 { font-size: 3.5rem; }
+      .nav-links { display: none; }
+      .nav-horizontal { padding: 1rem 1.5rem; }
+    }
+    @media (max-width: 768px) {
+      .hero-split { flex-direction: column; text-align: center; padding-top: 120px; }
+      .hero-left { padding-right: 0; margin-bottom: 2rem; }
+      .timeline-step { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body class="bg-grid">
+  <div class="grain-overlay"></div>
+  <div class="mood-orb orb-copper"></div>
+  <div class="mood-orb orb-charcoal"></div>
+
+  <!-- NEW NAVIGATION: minimal horizontal -->
+  <div class="nav-horizontal" id="dynamicNav">
+    <a href="#" class="logo-simple">COFFETTO<span>.</span></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#collection">Collection</a>
+      <a href="#craft">Craft</a>
+      <a href="#subscribe">Subscribe</a>
+    </div>
+    <div class="nav-icon"><i class="fa-regular fa-circle-user"></i></div>
+  </div>
+
+  <!-- HERO SECTION (completely new split structure) -->
+  <section id="home" class="hero-split" style="min-height: 100vh;">
+    <div class="container-fluid p-0">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 hero-left" data-aos="fade-right" data-aos-duration="1000">
+          <div class="badge-fresh"><i class="fa-regular fa-leaf me-1"></i> seasonal microlot</div>
+          <h1>The quiet <br> ritual of <span style="color:#CF7F44;">excellence.</span></h1>
+          <p>Not just coffee — a daily ceremony. Single-origin beans, carbon-neutral roasting, and uncompromised craft.</p>
+          <div class="d-flex gap-3 mt-4 flex-wrap">
+            <a href="#collection" class="btn btn-dark-accent">Discover selection →</a>
+            <a href="#craft" class="btn btn-outline-light">Our process</a>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+          <div class="hero-right-img">
+            <img src="https://beanscoffeeclub.com/assets/images/blog/how_to_make_latte_art.jpeg" alt="pour over coffee">
+            <div class="floating-card"><i class="fa-regular fa-thumbs-up me-2"></i> 94pts · Coffee Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY SECTION (new values) -->
+  <section id="philosophy" class="full-bleed">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="badge-fresh mx-auto" style="width: fit-content;">Manifesto</span>
+        <h2 class="display-5 mt-3">Deceleration & depth</h2>
+        <p class="mx-auto" style="max-width: 680px; color: #BCB0A5;">In an industry of speed, we choose patience. Each bean is traced, tasted, and transformed without compromise.</p>
+      </div>
+      <div class="feature-grid" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-tile"><i class="fa-solid fa-hand-peace fa-2x mb-3" style="color:#C67A3A;"></i><h4>Direct Legacy</h4><p>Relationships with 3 family farms spanning 4 generations.</p></div>
+        <div class="feature-tile"><i class="fa-regular fa-sun fa-2x mb-3" style="color:#C67A3A;"></i><h4>Solar Drying</h4><p>Traditional raised beds, no artificial heat, preserving terroir.</p></div>
+        <div class="feature-tile"><i class="fa-regular fa-chart-line fa-2x mb-3" style="color:#C67A3A;"></i><h4>Low-intervention</h4><p>Minimal processing, maximum expression of origin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION / PRODUCTS (gallery style) -->
+  <section id="collection" class="full-bleed" style="background: #0C0A09;">
+    <div class="container">
+      <div data-aos="fade-up" class="mb-5">
+        <span class="badge-fresh">current offering</span>
+        <h2 class="display-5 mt-2">Single origin <br> harvest '25</h2>
+      </div>
+      <div class="gallery-asym" data-aos="fade-up">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1974&auto=format&fit=crop" alt="gesha">
+          <div class="item-caption"><h4>Ethiopia Gesha</h4><p>Jasmine, bergamot, honeydew</p><span class="fw-bold" style="color:#C67A3A;">$38.90 / 250g</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://pullandpourcoffee.com/wp-content/uploads/2022/04/colombia-granja-paraiso-92-anaerobic-washed-thermal-shock-rogue-wave-coffee.jpg.webp" alt="colombia">
+          <div class="item-caption"><h4>Colombia Granja</h4><p>Caramel, red apple, cocoa nibs</p><span class="fw-bold" style="color:#C67A3A;">$28.90 / 250g</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.shopify.com/s/files/1/0484/7475/1135/files/Holistic_Roaster_Swiss_Water_Process_-_Press_Release_-_Image_4.jpg?v=1769553857" alt="decaf">
+          <div class="item-caption"><h4>Swiss Water Decaf</h4><p>Toffee, almond, silky body</p><span class="fw-bold" style="color:#C67A3A;">$32.90 / 250g</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRAFT / PROCESS (vertical modern timeline) -->
+  <section id="craft" class="full-bleed">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5" data-aos="fade-right">
+          <span class="badge-fresh">From cherry to cup</span>
+          <h2 class="display-5 mt-2">Obsessive craft</h2>
+          <p class="mt-3 text-secondary">We track each lot with a digital passport. Full transparency from elevation to roast curve.</p>
+        </div>
+        <div class="col-lg-7" data-aos="fade-left">
+          <div class="timeline-modern">
+            <div class="timeline-step"><div class="step-index">01</div><div><h4>Hand selection</h4><p class="text-secondary-50">Only fully ripe cherries, hand-sorted twice.</p></div></div>
+            <div class="timeline-step"><div class="step-index">02</div><div><h4>Fermentation & drying</h4><p class="text-secondary-50">Controlled anaerobic / 24 days on raised beds.</p></div></div>
+            <div class="timeline-step"><div class="step-index">03</div><div><h4>Precision roasting</h4><p class="text-secondary-50">Loring roaster, real-time profiling, rested 72h.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL (simple, impactful) -->
+  <section class="full-bleed" style="padding-top: 0;">
+    <div class="container">
+      <div class="row align-items-center" data-aos="zoom-in">
+        <div class="col-md-8 mx-auto text-center">
+          <i class="fa-solid fa-quote-left fa-2x mb-4 opacity-25" style="color:#C67A3A;"></i>
+          <p class="fs-3 fw-light" style="font-family:'Playfair Display';">“Coffetto is not just coffee — it’s an education in patience and palette. Every bag surprises.”</p>
+          <div class="mt-3"><strong>— Nina K.</strong> / sommelier & subscriber</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER + MEMBERSHIP (revamped) -->
+  <section id="subscribe" class="full-bleed">
+    <div class="container">
+      <div class="news-wrap" data-aos="flip-up">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="badge-fresh mb-2"><i class="fa-regular fa-envelope"></i> First access</div>
+            <h3 class="display-6">Members-only <br> releases</h3>
+            <p class="opacity-75">Get early access to microlots, 15% off first subscription, and brew guides.</p>
+          </div>
+          <div class="col-lg-6">
+            <div class="d-flex gap-2 flex-wrap align-items-center bg-black-50 rounded-5 p-1" style="background:#241F1C; border-radius: 80px;">
+              <input type="email" id="memberEmail" placeholder="your@email.com" style="flex:1; background:transparent; border:none; padding:1rem 1.5rem; color:white;">
+              <button id="memberBtn" style="background:#C67A3A; border:none; border-radius: 60px; padding:0.7rem 1.6rem; font-weight:600;">Join waitlist →</button>
+            </div>
+            <div class="mt-3 small opacity-50"><i class="fa-regular fa-lock-keyhole"></i> No spam, only rare drops</div>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mt-5 pt-3">
+          <a href="#" class="text-white-50"><i class="fab fa-instagram fa-lg"></i></a>
+          <a href="#" class="text-white-50"><i class="fab fa-pinterest"></i></a>
+          <a href="#" class="text-white-50"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center py-5 small opacity-50">
+    <div class="container">© 2026 Coffetto — monolithic coffee culture. design by ritual.</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 700, once: true, offset: 30, easing: 'ease-out-quad' });
+
+    // NAVBAR SCROLL EFFECT
+    const nav = document.getElementById('dynamicNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    // Interactive floating mouse move for hero image (micro)
+    const heroImgDiv = document.querySelector('.hero-right-img');
+    if (heroImgDiv) {
+      document.addEventListener('mousemove', (e) => {
+        let x = (window.innerWidth / 2 - e.clientX) / 85;
+        let y = (window.innerHeight / 2 - e.clientY) / 85;
+        heroImgDiv.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+      });
+    }
+
+    // Newsletter subscribe logic
+    const subMemberBtn = document.getElementById('memberBtn');
+    const inputMail = document.getElementById('memberEmail');
+    if (subMemberBtn) {
+      subMemberBtn.addEventListener('click', () => {
+        let email = inputMail?.value.trim();
+        if (!email || !email.includes('@')) {
+          subMemberBtn.innerHTML = 'Valid email <i class="fa-regular fa-circle-xmark"></i>';
+          setTimeout(() => subMemberBtn.innerHTML = 'Join waitlist →', 1500);
+          return;
+        }
+        subMemberBtn.innerHTML = 'Confirmed ✓';
+        subMemberBtn.style.background = '#6F9E7C';
+        inputMail.value = '';
+        setTimeout(() => {
+          subMemberBtn.innerHTML = 'Join waitlist →';
+          subMemberBtn.style.background = '#C67A3A';
+        }, 2800);
+      });
+    }
+
+    // Smooth anchor
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        let targetId = this.getAttribute('href');
+        if (targetId === "#" || targetId === "") return;
+        let targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coffetto | Modern Coffee Ritual</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b0b0c;
+  --card:#141416;
+  --muted:#a9a9a9;
+  --text:#f3f3f3;
+  --accent:#c67a3a;
+  --border:rgba(255,255,255,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== NAV (GLASS FLOAT) ===== */
+nav{
+  position:fixed;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(1100px,92%);
+  background:rgba(20,20,22,0.6);
+  backdrop-filter: blur(18px);
+  border:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+  border-radius:999px;
+  z-index:999;
+}
+
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+  opacity:0.85;
+}
+nav a:hover{opacity:1;color:var(--accent)}
+
+.logo{
+  font-weight:700;
+  letter-spacing:1px;
+}
+.logo span{color:var(--accent)}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:140px 20px 80px;
+}
+
+.hero h1{
+  font-size:clamp(2.8rem,5vw,5rem);
+  line-height:1.05;
+}
+
+.hero p{
+  margin-top:16px;
+  color:var(--muted);
+  max-width:520px;
+  margin-inline:auto;
+}
+
+.cta{
+  margin-top:28px;
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:12px 20px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  transition:.25s;
+}
+
+.btn.primary{
+  background:var(--accent);
+  border:none;
+  color:#111;
+}
+.btn:hover{transform:translateY(-2px)}
+
+/* ===== SECTION WRAPPER ===== */
+section{
+  padding:80px 6%;
+}
+
+/* ===== CARDS GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  transition:.25s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(198,122,58,0.4);
+}
+
+.card i{color:var(--accent);font-size:20px;margin-bottom:10px}
+
+/* ===== PRODUCTS ===== */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+.product{
+  background:var(--card);
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+
+.product img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.product .info{
+  padding:14px;
+}
+
+.price{
+  color:var(--accent);
+  font-weight:600;
+}
+
+/* ===== TIMELINE ===== */
+.timeline{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.step{
+  display:flex;
+  gap:16px;
+  padding:16px;
+  border-left:2px solid var(--accent);
+  background:rgba(255,255,255,0.02);
+  border-radius:12px;
+}
+
+/* ===== NEWSLETTER ===== */
+.newsletter{
+  background:linear-gradient(145deg,#151516,#0f0f10);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:28px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+input{
+  flex:1;
+  padding:12px 16px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:white;
+}
+
+button{
+  padding:12px 18px;
+  border-radius:999px;
+  border:none;
+  background:var(--accent);
+  cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>The Modern<br> Coffee Ritual</h1>
+    <p>Single-origin coffee redefined with precision roasting, minimalism, and clarity of taste.</p>
+
+    <div class="cta">
+      <button class="btn primary">Explore Coffee</button>
+      <button class="btn">Our Process</button>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="about">
+  <h2 style="text-align:center;margin-bottom:20px;">Why Coffetto</h2>
+
+  <div class="grid">
+    <div class="card">
+      <i class="fa-solid fa-seedling"></i>
+      <h3>Direct Sourcing</h3>
+      <p style="color:var(--muted)">Farm-to-cup transparency with ethical partnerships.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-fire"></i>
+      <h3>Precision Roast</h3>
+      <p style="color:var(--muted)">Small-batch roasting for peak flavor control.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-droplet"></i>
+      <h3>Clean Extraction</h3>
+      <p style="color:var(--muted)">Balanced brewing for clarity and sweetness.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="coffee">
+  <h2 style="text-align:center;margin-bottom:20px;">Signature Coffee</h2>
+
+  <div class="products">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd">
+      <div class="info">
+        <h3>Ethiopia Gesha</h3>
+        <p style="color:var(--muted)">Floral, citrus, tea-like</p>
+        <p class="price">$38.90</p>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e">
+      <div class="info">
+        <h3>Colombia Reserve</h3>
+        <p style="color:var(--muted)">Chocolate, caramel, apple</p>
+        <p class="price">$29.90</p>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1497906539264-eb74442e37a9">
+      <div class="info">
+        <h3>Swiss Water Decaf</h3>
+        <p style="color:var(--muted)">Smooth, nutty, balanced</p>
+        <p class="price">$32.90</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <h2 style="text-align:center;margin-bottom:20px;">Craft Process</h2>
+
+  <div class="timeline">
+    <div class="step">
+      <b>01</b>
+      <div>
+        <h4>Hand Selection</h4>
+        <p style="color:var(--muted)">Only ripe cherries selected manually.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <b>02</b>
+      <div>
+        <h4>Fermentation</h4>
+        <p style="color:var(--muted)">Controlled environment for flavor depth.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <b>03</b>
+      <div>
+        <h4>Roasting</h4>
+        <p style="color:var(--muted)">Precision roast curves per origin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="contact">
+  <div class="newsletter">
+    <div>
+      <h3>Join the Coffee Club</h3>
+      <p style="color:var(--muted)">Exclusive drops and early access.</p>
+    </div>
+
+    <div style="display:flex;gap:10px;flex:1;align-items:center;">
+      <input placeholder="Email address">
+      <button>Join</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Coffetto — crafted for modern coffee culture
+</footer>
+
+</body>
+</html>
