@@ -1,876 +1,1556 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Coffetto | Monochrome Coffee — Redefining Ritual</title>
-
-  <!-- Modern Font Stack: Clean, Geometric + Serif Contrast -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-
-  <!-- Bootstrap Icons + minimal CSS (grid only) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  
-  <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-
-  <!-- AOS -->
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
-
-  <style>
-    /* ---------- RESET & GLOBAL ---------- */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background-color: #0B0A0A;
-      color: #EAE4DF;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, .serif {
-      font-family: 'Playfair Display', serif;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    /* Unique abstract noise / grain overlay */
-    .grain-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 999;
-      opacity: 0.03;
-      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjciIG51bU9jdGF2ZXM9IjMiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuNiIvPjwvc3ZnPg==');
-      background-repeat: repeat;
-    }
-
-    /* signature grid background */
-    .bg-grid {
-      background-image: linear-gradient(rgba(210, 140, 80, 0.03) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(210, 140, 80, 0.03) 1px, transparent 1px);
-      background-size: 50px 50px;
-    }
-
-    /* custom scroll */
-    ::-webkit-scrollbar {
-      width: 5px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #141110;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #C67A3A;
-      border-radius: 20px;
-    }
-
-    /* Floating orbs (new mood) */
-    .mood-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(100px);
-      z-index: -2;
-      pointer-events: none;
-    }
-    .orb-copper {
-      width: 65vw;
-      height: 65vw;
-      background: #A6562A;
-      top: -20vh;
-      right: -30vw;
-      opacity: 0.2;
-    }
-    .orb-charcoal {
-      width: 50vw;
-      height: 50vw;
-      background: #281A12;
-      bottom: -10vh;
-      left: -20vw;
-      opacity: 0.5;
-    }
-
-    /* ---------- NEW NAVIGATION (side / minimal) ---------- */
-    .nav-horizontal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 1.8rem 3rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 1000;
-      mix-blend-mode: difference;
-      backdrop-filter: blur(0px);
-      transition: all 0.4s ease;
-    }
-    .nav-horizontal.scrolled {
-      background: #0A0807cc;
-      backdrop-filter: blur(20px);
-      padding: 1rem 3rem;
-      mix-blend-mode: normal;
-      border-bottom: 1px solid rgba(198, 122, 58, 0.25);
-    }
-    .logo-simple {
-      font-size: 1.8rem;
-      font-weight: 700;
-      font-family: 'Playfair Display', serif;
-      letter-spacing: -0.02em;
-      color: #F2E5D8;
-      text-decoration: none;
-    }
-    .logo-simple span {
-      color: #CF7F44;
-    }
-    .nav-links {
-      display: flex;
-      gap: 2.8rem;
-    }
-    .nav-links a {
-      color: #ECE3DB;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.9rem;
-      letter-spacing: 0.3px;
-      transition: 0.2s;
-    }
-    .nav-links a:hover {
-      color: #E4A16B;
-    }
-    .nav-icon {
-      background: rgba(255,255,240,0.08);
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.25s;
-      cursor: pointer;
-    }
-    .nav-icon:hover {
-      background: #C67A3A;
-      color: #0B0A0A;
-    }
-
-    /* HERO — cinematic split */
-    .hero-split {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 0 5%;
-    }
-    .hero-left {
-      padding-right: 3rem;
-    }
-    .badge-fresh {
-      font-size: 0.7rem;
-      background: #C67A3A20;
-      padding: 0.3rem 1rem;
-      border-radius: 60px;
-      width: fit-content;
-      border: 0.5px solid #C67A3A60;
-      backdrop-filter: blur(4px);
-    }
-    .hero-split h1 {
-      font-size: 5rem;
-      font-weight: 700;
-      line-height: 1.05;
-      margin: 1.5rem 0 1rem;
-    }
-    .hero-split p {
-      color: #B8ADA3;
-      max-width: 460px;
-      line-height: 1.5;
-    }
-    .btn-dark-accent {
-      background: #C67A3A;
-      border: none;
-      padding: 0.9rem 2.2rem;
-      border-radius: 40px;
-      font-weight: 600;
-      transition: 0.2s;
-      color: #0F0D0C;
-    }
-    .btn-dark-accent:hover {
-      background: #DF8D4C;
-      transform: translateY(-2px);
-    }
-    .btn-outline-light {
-      border: 1px solid rgba(236, 227, 219, 0.5);
-      background: transparent;
-      padding: 0.9rem 2rem;
-      border-radius: 40px;
-      transition: 0.2s;
-    }
-    .hero-right-img {
-      position: relative;
-    }
-    .hero-right-img img {
-      width: 100%;
-      border-radius: 32px;
-      box-shadow: 0 30px 50px -20px black;
-      filter: grayscale(15%) contrast(1.05);
-    }
-    .floating-card {
-      position: absolute;
-      bottom: 30px;
-      right: -20px;
-      background: rgba(0,0,0,0.6);
-      backdrop-filter: blur(16px);
-      padding: 0.8rem 1.5rem;
-      border-radius: 60px;
-      font-size: 0.85rem;
-      border-left: 3px solid #C67A3A;
-    }
-
-    /* vertical rhythm sections — new layout blocks */
-    .full-bleed {
-      padding: 100px 5%;
-    }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-    .feature-tile {
-      background: #141111;
-      padding: 2rem;
-      border-radius: 32px;
-      transition: 0.3s;
-      border: 1px solid #26201C;
-    }
-    .feature-tile:hover {
-      border-color: #C67A3A;
-      background: #1C1714;
-      transform: translateY(-5px);
-    }
-
-    /* PRODUCT GALLERY — ASYMMETRIC */
-    .gallery-asym {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      justify-content: space-between;
-    }
-    .gallery-item {
-      flex: 1 1 280px;
-      background: #100E0C;
-      border-radius: 28px;
-      overflow: hidden;
-      transition: 0.3s;
-    }
-    .gallery-item img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      transition: 0.5s;
-    }
-    .gallery-item:hover img {
-      transform: scale(1.02);
-    }
-    .item-caption {
-      padding: 1.2rem;
-    }
-
-    /* Process timeline — vertical modern */
-    .timeline-modern {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    .timeline-step {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-      flex-wrap: wrap;
-      border-bottom: 1px solid #2C221E;
-      padding-bottom: 2rem;
-    }
-    .step-index {
-      font-size: 3rem;
-      font-weight: 800;
-      font-family: 'Inter', sans-serif;
-      color: #C67A3A;
-      opacity: 0.6;
-      min-width: 80px;
-    }
-
-    /* newsletter */
-    .news-wrap {
-      background: #14100E;
-      border-radius: 48px;
-      padding: 3rem;
-    }
-
-    footer {
-      border-top: 1px solid #23201E;
-    }
-    @media (max-width: 992px) {
-      .hero-split h1 { font-size: 3.5rem; }
-      .nav-links { display: none; }
-      .nav-horizontal { padding: 1rem 1.5rem; }
-    }
-    @media (max-width: 768px) {
-      .hero-split { flex-direction: column; text-align: center; padding-top: 120px; }
-      .hero-left { padding-right: 0; margin-bottom: 2rem; }
-      .timeline-step { flex-direction: column; text-align: center; }
-    }
-  </style>
-</head>
-<body class="bg-grid">
-  <div class="grain-overlay"></div>
-  <div class="mood-orb orb-copper"></div>
-  <div class="mood-orb orb-charcoal"></div>
-
-  <!-- NEW NAVIGATION: minimal horizontal -->
-  <div class="nav-horizontal" id="dynamicNav">
-    <a href="#" class="logo-simple">COFFETTO<span>.</span></a>
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#philosophy">Philosophy</a>
-      <a href="#collection">Collection</a>
-      <a href="#craft">Craft</a>
-      <a href="#subscribe">Subscribe</a>
-    </div>
-    <div class="nav-icon"><i class="fa-regular fa-circle-user"></i></div>
-  </div>
-
-  <!-- HERO SECTION (completely new split structure) -->
-  <section id="home" class="hero-split" style="min-height: 100vh;">
-    <div class="container-fluid p-0">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6 hero-left" data-aos="fade-right" data-aos-duration="1000">
-          <div class="badge-fresh"><i class="fa-regular fa-leaf me-1"></i> seasonal microlot</div>
-          <h1>The quiet <br> ritual of <span style="color:#CF7F44;">excellence.</span></h1>
-          <p>Not just coffee — a daily ceremony. Single-origin beans, carbon-neutral roasting, and uncompromised craft.</p>
-          <div class="d-flex gap-3 mt-4 flex-wrap">
-            <a href="#collection" class="btn btn-dark-accent">Discover selection →</a>
-            <a href="#craft" class="btn btn-outline-light">Our process</a>
-          </div>
-        </div>
-        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-          <div class="hero-right-img">
-            <img src="https://beanscoffeeclub.com/assets/images/blog/how_to_make_latte_art.jpeg" alt="pour over coffee">
-            <div class="floating-card"><i class="fa-regular fa-thumbs-up me-2"></i> 94pts · Coffee Review</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PHILOSOPHY SECTION (new values) -->
-  <section id="philosophy" class="full-bleed">
-    <div class="container">
-      <div class="text-center mb-5" data-aos="fade-up">
-        <span class="badge-fresh mx-auto" style="width: fit-content;">Manifesto</span>
-        <h2 class="display-5 mt-3">Deceleration & depth</h2>
-        <p class="mx-auto" style="max-width: 680px; color: #BCB0A5;">In an industry of speed, we choose patience. Each bean is traced, tasted, and transformed without compromise.</p>
-      </div>
-      <div class="feature-grid" data-aos="fade-up" data-aos-delay="100">
-        <div class="feature-tile"><i class="fa-solid fa-hand-peace fa-2x mb-3" style="color:#C67A3A;"></i><h4>Direct Legacy</h4><p>Relationships with 3 family farms spanning 4 generations.</p></div>
-        <div class="feature-tile"><i class="fa-regular fa-sun fa-2x mb-3" style="color:#C67A3A;"></i><h4>Solar Drying</h4><p>Traditional raised beds, no artificial heat, preserving terroir.</p></div>
-        <div class="feature-tile"><i class="fa-regular fa-chart-line fa-2x mb-3" style="color:#C67A3A;"></i><h4>Low-intervention</h4><p>Minimal processing, maximum expression of origin.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COLLECTION / PRODUCTS (gallery style) -->
-  <section id="collection" class="full-bleed" style="background: #0C0A09;">
-    <div class="container">
-      <div data-aos="fade-up" class="mb-5">
-        <span class="badge-fresh">current offering</span>
-        <h2 class="display-5 mt-2">Single origin <br> harvest '25</h2>
-      </div>
-      <div class="gallery-asym" data-aos="fade-up">
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1974&auto=format&fit=crop" alt="gesha">
-          <div class="item-caption"><h4>Ethiopia Gesha</h4><p>Jasmine, bergamot, honeydew</p><span class="fw-bold" style="color:#C67A3A;">$38.90 / 250g</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://pullandpourcoffee.com/wp-content/uploads/2022/04/colombia-granja-paraiso-92-anaerobic-washed-thermal-shock-rogue-wave-coffee.jpg.webp" alt="colombia">
-          <div class="item-caption"><h4>Colombia Granja</h4><p>Caramel, red apple, cocoa nibs</p><span class="fw-bold" style="color:#C67A3A;">$28.90 / 250g</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://cdn.shopify.com/s/files/1/0484/7475/1135/files/Holistic_Roaster_Swiss_Water_Process_-_Press_Release_-_Image_4.jpg?v=1769553857" alt="decaf">
-          <div class="item-caption"><h4>Swiss Water Decaf</h4><p>Toffee, almond, silky body</p><span class="fw-bold" style="color:#C67A3A;">$32.90 / 250g</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CRAFT / PROCESS (vertical modern timeline) -->
-  <section id="craft" class="full-bleed">
-    <div class="container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-5" data-aos="fade-right">
-          <span class="badge-fresh">From cherry to cup</span>
-          <h2 class="display-5 mt-2">Obsessive craft</h2>
-          <p class="mt-3 text-secondary">We track each lot with a digital passport. Full transparency from elevation to roast curve.</p>
-        </div>
-        <div class="col-lg-7" data-aos="fade-left">
-          <div class="timeline-modern">
-            <div class="timeline-step"><div class="step-index">01</div><div><h4>Hand selection</h4><p class="text-secondary-50">Only fully ripe cherries, hand-sorted twice.</p></div></div>
-            <div class="timeline-step"><div class="step-index">02</div><div><h4>Fermentation & drying</h4><p class="text-secondary-50">Controlled anaerobic / 24 days on raised beds.</p></div></div>
-            <div class="timeline-step"><div class="step-index">03</div><div><h4>Precision roasting</h4><p class="text-secondary-50">Loring roaster, real-time profiling, rested 72h.</p></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIAL (simple, impactful) -->
-  <section class="full-bleed" style="padding-top: 0;">
-    <div class="container">
-      <div class="row align-items-center" data-aos="zoom-in">
-        <div class="col-md-8 mx-auto text-center">
-          <i class="fa-solid fa-quote-left fa-2x mb-4 opacity-25" style="color:#C67A3A;"></i>
-          <p class="fs-3 fw-light" style="font-family:'Playfair Display';">“Coffetto is not just coffee — it’s an education in patience and palette. Every bag surprises.”</p>
-          <div class="mt-3"><strong>— Nina K.</strong> / sommelier & subscriber</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEWSLETTER + MEMBERSHIP (revamped) -->
-  <section id="subscribe" class="full-bleed">
-    <div class="container">
-      <div class="news-wrap" data-aos="flip-up">
-        <div class="row align-items-center">
-          <div class="col-lg-6 mb-4 mb-lg-0">
-            <div class="badge-fresh mb-2"><i class="fa-regular fa-envelope"></i> First access</div>
-            <h3 class="display-6">Members-only <br> releases</h3>
-            <p class="opacity-75">Get early access to microlots, 15% off first subscription, and brew guides.</p>
-          </div>
-          <div class="col-lg-6">
-            <div class="d-flex gap-2 flex-wrap align-items-center bg-black-50 rounded-5 p-1" style="background:#241F1C; border-radius: 80px;">
-              <input type="email" id="memberEmail" placeholder="your@email.com" style="flex:1; background:transparent; border:none; padding:1rem 1.5rem; color:white;">
-              <button id="memberBtn" style="background:#C67A3A; border:none; border-radius: 60px; padding:0.7rem 1.6rem; font-weight:600;">Join waitlist →</button>
-            </div>
-            <div class="mt-3 small opacity-50"><i class="fa-regular fa-lock-keyhole"></i> No spam, only rare drops</div>
-          </div>
-        </div>
-        <div class="d-flex gap-3 mt-5 pt-3">
-          <a href="#" class="text-white-50"><i class="fab fa-instagram fa-lg"></i></a>
-          <a href="#" class="text-white-50"><i class="fab fa-pinterest"></i></a>
-          <a href="#" class="text-white-50"><i class="fab fa-youtube"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="text-center py-5 small opacity-50">
-    <div class="container">© 2026 Coffetto — monolithic coffee culture. design by ritual.</div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    AOS.init({ duration: 700, once: true, offset: 30, easing: 'ease-out-quad' });
-
-    // NAVBAR SCROLL EFFECT
-    const nav = document.getElementById('dynamicNav');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 60) nav.classList.add('scrolled');
-      else nav.classList.remove('scrolled');
-    });
-
-    // Interactive floating mouse move for hero image (micro)
-    const heroImgDiv = document.querySelector('.hero-right-img');
-    if (heroImgDiv) {
-      document.addEventListener('mousemove', (e) => {
-        let x = (window.innerWidth / 2 - e.clientX) / 85;
-        let y = (window.innerHeight / 2 - e.clientY) / 85;
-        heroImgDiv.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
-      });
-    }
-
-    // Newsletter subscribe logic
-    const subMemberBtn = document.getElementById('memberBtn');
-    const inputMail = document.getElementById('memberEmail');
-    if (subMemberBtn) {
-      subMemberBtn.addEventListener('click', () => {
-        let email = inputMail?.value.trim();
-        if (!email || !email.includes('@')) {
-          subMemberBtn.innerHTML = 'Valid email <i class="fa-regular fa-circle-xmark"></i>';
-          setTimeout(() => subMemberBtn.innerHTML = 'Join waitlist →', 1500);
-          return;
-        }
-        subMemberBtn.innerHTML = 'Confirmed ✓';
-        subMemberBtn.style.background = '#6F9E7C';
-        inputMail.value = '';
-        setTimeout(() => {
-          subMemberBtn.innerHTML = 'Join waitlist →';
-          subMemberBtn.style.background = '#C67A3A';
-        }, 2800);
-      });
-    }
-
-    // Smooth anchor
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        let targetId = this.getAttribute('href');
-        if (targetId === "#" || targetId === "") return;
-        let targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          e.preventDefault();
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Coffetto | Modern Coffee Ritual</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Coffetto — Rare Coffee Ateliers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --bg:#0b0b0c;
-  --card:#141416;
-  --muted:#a9a9a9;
-  --text:#f3f3f3;
-  --accent:#c67a3a;
-  --border:rgba(255,255,255,0.08);
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS — warm cream editorial palette
+   (matches Dribbble reference: light background,
+   editorial serif, warm tan/caramel accents)
+   ═══════════════════════════════════════════ */
+:root {
+  /* Backgrounds */
+  --bg:          #F5F0E8;   /* warm cream base */
+  --bg-soft:     #EDE7D9;   /* slightly deeper cream */
+  --bg-warm:     #E6DCCA;   /* sand warm */
+  --bg-dark:     #1A1208;   /* near-black espresso */
+  --bg-mid:      #2C1F10;   /* dark espresso */
+
+  /* Tones */
+  --ink:         #1A1208;   /* main dark text */
+  --ink-soft:    #3D3020;   /* soft dark */
+  --tan:         #8C6B42;   /* caramel tan */
+  --copper:      #9E6A35;   /* warm copper */
+  --amber:       #C4893D;   /* amber gold */
+  --gold:        #D4A055;   /* warm gold */
+  --sand:        #B89B76;   /* mid sand */
+  --smoke:       #9A8E7E;   /* muted smoke */
+  --mist:        #C4B8A8;   /* light mist */
+  --linen:       #DDD4C4;   /* linen border */
+
+  /* Typography */
+  --serif:   'Playfair Display', Georgia, serif;
+  --serif2:  'Cormorant Garamond', Georgia, serif;
+  --sans:    'DM Sans', sans-serif;
+
+  /* Motion */
+  --ease:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --circ:  cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter;}
-body{
-  background:var(--bg);
-  color:var(--text);
-  overflow-x:hidden;
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { border: none; cursor: pointer; background: none; font-family: inherit; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 1px; }
+::-webkit-scrollbar-thumb { background: var(--sand); }
+
+/* ── GRAIN ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  mix-blend-mode: multiply;
+  animation: grainDrift 12s steps(3) infinite;
+}
+@keyframes grainDrift {
+  0%   { background-position: 0 0; }
+  33%  { background-position: 50px -30px; }
+  66%  { background-position: -20px 40px; }
+  100% { background-position: 30px -15px; }
 }
 
-/* ===== NAV (GLASS FLOAT) ===== */
-nav{
-  position:fixed;
-  top:18px;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(1100px,92%);
-  background:rgba(20,20,22,0.6);
-  backdrop-filter: blur(18px);
-  border:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:12px 18px;
-  border-radius:999px;
-  z-index:999;
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 800;
+  padding: 2rem 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.7s var(--expo);
+  mix-blend-mode: normal;
+}
+nav.scrolled {
+  padding: 1.1rem 5%;
+  background: rgba(245, 240, 232, 0.88);
+  backdrop-filter: blur(20px) saturate(1.2);
+  border-bottom: 1px solid rgba(140, 107, 66, 0.12);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.1rem; font-weight: 400;
+  letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--ink);
+}
+.nav-links {
+  display: flex; gap: 2.8rem;
+  position: absolute; left: 50%; transform: translateX(-50%);
+}
+.nav-links a {
+  font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--smoke); font-weight: 400;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px; background: var(--copper);
+  transition: width 0.4s var(--expo);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+.nav-btn {
+  font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--bg); background: var(--ink);
+  padding: 0.65rem 1.5rem; font-weight: 400;
+  font-family: var(--sans);
+  transition: background 0.35s, transform 0.3s var(--expo);
+}
+.nav-btn:hover { background: var(--ink-soft); transform: scale(1.03); }
+
+/* ═══════════════════════════════════════════
+   HERO — editorial asymmetric
+   ═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: var(--bg);
 }
 
-nav a{
-  color:var(--text);
-  text-decoration:none;
-  font-size:14px;
-  opacity:0.85;
+/* top geometric rule */
+.hero-top-rule {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--amber) 40%, var(--copper) 60%, transparent 100%);
+  z-index: 10;
+  transform: scaleX(0);
+  animation: ruleIn 1.8s var(--expo) 0.2s forwards;
 }
-nav a:hover{opacity:1;color:var(--accent)}
+@keyframes ruleIn { to { transform: scaleX(1); } }
 
-.logo{
-  font-weight:700;
-  letter-spacing:1px;
+/* full bg large type */
+.hero-bg-text {
+  position: absolute;
+  bottom: -0.05em; left: -0.02em;
+  font-family: var(--serif);
+  font-size: clamp(12rem, 22vw, 30rem);
+  font-weight: 400; font-style: italic;
+  color: rgba(140,107,66,0.055);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  pointer-events: none; z-index: 0;
+  white-space: nowrap;
+  animation: bgTextIn 2s var(--expo) 0.4s both;
 }
-.logo span{color:var(--accent)}
-
-/* ===== HERO ===== */
-.hero{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:140px 20px 80px;
-}
-
-.hero h1{
-  font-size:clamp(2.8rem,5vw,5rem);
-  line-height:1.05;
-}
-
-.hero p{
-  margin-top:16px;
-  color:var(--muted);
-  max-width:520px;
-  margin-inline:auto;
+@keyframes bgTextIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: none; }
 }
 
-.cta{
-  margin-top:28px;
-  display:flex;
-  gap:12px;
-  justify-content:center;
-  flex-wrap:wrap;
+/* layout grid */
+.hero-grid {
+  position: relative; z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  min-height: 100vh;
 }
 
-.btn{
-  padding:12px 20px;
-  border-radius:999px;
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text);
-  cursor:pointer;
-  transition:.25s;
+/* left panel */
+.hero-left {
+  display: flex; flex-direction: column;
+  padding: 14vh 5% 8vh 6%;
+  justify-content: space-between;
+  position: relative;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.9s var(--expo) 0.5s forwards;
+}
+.hero-eyebrow-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--copper);
+  animation: dotPulse 3s ease-in-out infinite;
+}
+@keyframes dotPulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.4); opacity: 0.6; }
+}
+.hero-eyebrow span {
+  font-size: 0.57rem; letter-spacing: 0.36em; text-transform: uppercase;
+  color: var(--copper); font-weight: 400;
 }
 
-.btn.primary{
-  background:var(--accent);
-  border:none;
-  color:#111;
+.hero-title-wrap {
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  padding: 3rem 0;
 }
-.btn:hover{transform:translateY(-2px)}
-
-/* ===== SECTION WRAPPER ===== */
-section{
-  padding:80px 6%;
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(4.5rem, 7.5vw, 11rem);
+  font-weight: 400; line-height: 0.9;
+  letter-spacing: -0.035em;
+  color: var(--ink);
 }
-
-/* ===== CARDS GRID ===== */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:18px;
+.hero-title .line-1 {
+  display: block;
+  opacity: 0; transform: translateY(60px);
+  animation: lineIn 1.2s var(--expo) 0.6s forwards;
 }
-
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:18px;
-  transition:.25s;
+.hero-title .line-2 {
+  display: block; font-style: italic; color: var(--copper);
+  padding-left: 0.15em;
+  opacity: 0; transform: translateY(60px);
+  animation: lineIn 1.2s var(--expo) 0.8s forwards;
 }
-
-.card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(198,122,58,0.4);
+.hero-title .line-3 {
+  display: block;
+  opacity: 0; transform: translateY(60px);
+  animation: lineIn 1.2s var(--expo) 1.0s forwards;
 }
-
-.card i{color:var(--accent);font-size:20px;margin-bottom:10px}
-
-/* ===== PRODUCTS ===== */
-.products{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:20px;
+@keyframes lineIn {
+  to { opacity: 1; transform: none; }
 }
 
-.product{
-  background:var(--card);
-  border-radius:18px;
-  overflow:hidden;
-  border:1px solid var(--border);
+/* left bottom info row */
+.hero-info-row {
+  display: flex; align-items: flex-end; gap: 2rem;
+  opacity: 0;
+  animation: fadeSlideUp 1s var(--expo) 1.4s forwards;
+}
+.hero-sub {
+  font-size: 0.76rem; line-height: 2.1;
+  color: var(--smoke); font-weight: 300;
+  max-width: 220px; letter-spacing: 0.02em;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 0.8rem;
+  padding: 0.95rem 2.2rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase;
+  font-weight: 400; font-family: var(--sans);
+  position: relative; overflow: hidden;
+  transition: transform 0.3s var(--expo);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hero-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--copper);
+  transform: translateX(-101%);
+  transition: transform 0.55s var(--expo);
+}
+.hero-cta span, .hero-cta svg { position: relative; z-index: 1; }
+.hero-cta:hover::before { transform: translateX(0); }
+.hero-cta svg { transition: transform 0.3s var(--expo); }
+.hero-cta:hover svg { transform: translateX(4px); }
+
+/* divider between left/right */
+.hero-divider-v {
+  position: absolute; left: 50%; top: 15vh; bottom: 10vh;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--linen) 20%, var(--linen) 80%, transparent);
+  z-index: 11;
+  transform: scaleY(0); transform-origin: top;
+  animation: vLineIn 1.4s var(--expo) 0.3s forwards;
+}
+@keyframes vLineIn { to { transform: scaleY(1); } }
+
+/* right panel — cinematic coffee visual */
+.hero-right {
+  position: relative; overflow: hidden;
+  background: var(--bg-soft);
+}
+/* warm overlay */
+.hero-right::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 70% at 55% 40%, rgba(196,137,61,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, rgba(140,107,66,0.08) 0%, transparent 60%);
+  z-index: 1; pointer-events: none;
+}
+/* cinematic top-to-bottom fade */
+.hero-right::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(245,240,232,0.25) 0%, transparent 30%, transparent 70%, rgba(237,231,217,0.5) 100%);
+  z-index: 2; pointer-events: none;
 }
 
-.product img{
-  width:100%;
-  height:220px;
-  object-fit:cover;
+/* coffee image */
+.hero-img-wrap {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 3;
+}
+.hero-coffee-img {
+  width: 78%;
+  max-width: 480px;
+  filter:
+    drop-shadow(0 50px 90px rgba(50,20,5,0.28))
+    drop-shadow(0 15px 40px rgba(140,107,66,0.2))
+    drop-shadow(0 0 160px rgba(180,130,60,0.1));
+  animation: heroFloat 10s ease-in-out infinite;
+  opacity: 0;
+  animation: heroImgIn 1.4s var(--expo) 0.9s forwards, heroFloat 10s ease-in-out 2.3s infinite;
+  will-change: transform;
+}
+@keyframes heroImgIn {
+  from { opacity: 0; transform: scale(0.9) translateY(30px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes heroFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  35%      { transform: translateY(-14px) rotate(0.8deg); }
+  70%      { transform: translateY(-7px) rotate(-0.5deg); }
 }
 
-.product .info{
-  padding:14px;
+/* floating beans */
+.hero-beans { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.bean {
+  position: absolute;
+  filter: drop-shadow(0 8px 18px rgba(30,15,5,0.45));
+}
+.b1 { width: 26px; top: 18%; left: 10%; opacity: 0.65; animation: bFloat 8s ease-in-out 0s infinite; }
+.b2 { width: 32px; top: 28%; right: 8%; opacity: 0.55; animation: bFloat 10s ease-in-out 1.2s infinite; }
+.b3 { width: 20px; top: 55%; left: 6%;  opacity: 0.50; animation: bFloat 7.5s ease-in-out 0.5s infinite; }
+.b4 { width: 28px; bottom:20%; right:5%; opacity: 0.60; animation: bFloat 9s ease-in-out 2.3s infinite; }
+.b5 { width: 22px; bottom:12%; left:14%; opacity: 0.50; animation: bFloat 11s ease-in-out 1.8s infinite; }
+.b6 { width: 18px; top: 40%; right: 13%; opacity: 0.40; animation: bFloat 6.8s ease-in-out 3s infinite; }
+@keyframes bFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  40%      { transform: translateY(-15px) rotate(10deg); }
+  70%      { transform: translateY(-8px) rotate(-6deg); }
 }
 
-.price{
-  color:var(--accent);
-  font-weight:600;
+/* right side editorial text overlays */
+.hero-right-text {
+  position: absolute; z-index: 5; bottom: 8%; left: 6%;
+  opacity: 0;
+  animation: fadeSlideUp 1s var(--expo) 1.6s forwards;
+}
+.hero-right-label {
+  font-size: 0.54rem; letter-spacing: 0.38em; text-transform: uppercase;
+  color: var(--smoke); margin-bottom: 0.5rem;
+}
+.hero-right-score {
+  font-family: var(--serif);
+  font-size: 3.5rem; font-weight: 400; color: var(--ink);
+  line-height: 1;
+}
+.hero-right-score-label {
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--smoke); margin-top: 0.25rem;
 }
 
-/* ===== TIMELINE ===== */
-.timeline{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
+/* year badge top right */
+.hero-year {
+  position: absolute; top: 13vh; right: 6%; z-index: 5;
+  opacity: 0;
+  animation: fadeIn 1s var(--expo) 1.8s forwards;
+}
+.hero-year-inner {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem;
+}
+.hero-year-line { width: 30px; height: 1px; background: var(--sand); margin-left: auto; }
+.hero-year-num {
+  font-size: 0.56rem; letter-spacing: 0.3em;
+  color: var(--smoke); text-transform: uppercase;
 }
 
-.step{
-  display:flex;
-  gap:16px;
-  padding:16px;
-  border-left:2px solid var(--accent);
-  background:rgba(255,255,255,0.02);
-  border-radius:12px;
+/* scroll cue */
+.hero-scroll-cue {
+  position: absolute; bottom: 4rem; left: 6%;
+  display: flex; align-items: center; gap: 1rem; z-index: 10;
+  opacity: 0;
+  animation: fadeSlideUp 1s var(--expo) 2s forwards;
+}
+.hero-scroll-cue span {
+  font-size: 0.52rem; letter-spacing: 0.38em; text-transform: uppercase;
+  color: var(--smoke);
+}
+.scroll-bar { width: 48px; height: 1px; background: var(--linen); position: relative; overflow: hidden; }
+.scroll-bar::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--copper);
+  transform: translateX(-100%);
+  animation: scrollRun 2.6s ease-in-out infinite 2.2s;
+}
+@keyframes scrollRun {
+  0%   { transform: translateX(-100%); }
+  50%  { transform: translateX(0); }
+  100% { transform: translateX(100%); }
 }
 
-/* ===== NEWSLETTER ===== */
-.newsletter{
-  background:linear-gradient(145deg,#151516,#0f0f10);
-  border:1px solid var(--border);
-  border-radius:24px;
-  padding:28px;
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
-input{
-  flex:1;
-  padding:12px 16px;
-  border-radius:999px;
-  border:1px solid var(--border);
-  background:transparent;
-  color:white;
+/* ═══════════════════════════════════════════
+   MARQUEE
+   ═══════════════════════════════════════════ */
+.ticker {
+  padding: 0.9rem 0;
+  background: var(--ink);
+  overflow: hidden; position: relative;
+}
+.ticker-inner {
+  display: flex; white-space: nowrap;
+  animation: tickerScroll 30s linear infinite;
+}
+.ticker-item {
+  display: inline-flex; align-items: center;
+  padding: 0 2.2rem;
+  font-size: 0.56rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(245,240,232,0.45);
+  gap: 0.7rem; flex-shrink: 0;
+}
+.ticker-item::before { content: '◦'; font-size: 0.5rem; color: var(--amber); }
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
 
-button{
-  padding:12px 18px;
-  border-radius:999px;
-  border:none;
-  background:var(--accent);
-  cursor:pointer;
+/* ═══════════════════════════════════════════
+   REVEAL SYSTEM
+   ═══════════════════════════════════════════ */
+.rv {
+  opacity: 0; transform: translateY(44px);
+  transition: opacity 1.1s var(--expo), transform 1.1s var(--expo);
+}
+.rv.on { opacity: 1; transform: none; }
+.rv-l { opacity: 0; transform: translateX(-44px); transition: opacity 1.1s var(--expo), transform 1.1s var(--expo); }
+.rv-l.on { opacity: 1; transform: none; }
+.rv-r { opacity: 0; transform: translateX(44px); transition: opacity 1.1s var(--expo), transform 1.1s var(--expo); }
+.rv-r.on { opacity: 1; transform: none; }
+.rv-s { opacity: 0; transform: scale(0.95); transition: opacity 1.1s var(--expo), transform 1.1s var(--expo); }
+.rv-s.on { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.22s; }
+.d3 { transition-delay: 0.36s; }
+.d4 { transition-delay: 0.5s; }
+.d5 { transition-delay: 0.65s; }
+
+/* ═══════════════════════════════════════════
+   SHARED SECTION ELEMENTS
+   ═══════════════════════════════════════════ */
+.label-tag {
+  display: flex; align-items: center; gap: 0.9rem;
+  margin-bottom: 1.8rem;
+}
+.label-tag::before {
+  content: ''; display: block;
+  width: 20px; height: 1px; background: var(--copper);
+}
+.label-tag span {
+  font-size: 0.54rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--copper); font-weight: 400;
+}
+.display-h {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 4.5vw, 6.5rem);
+  font-weight: 400; line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.display-h em { font-style: italic; color: var(--copper); }
+.body-txt {
+  font-size: 0.75rem; line-height: 2.15;
+  color: var(--smoke); font-weight: 300;
+  letter-spacing: 0.02em;
 }
 
-/* ===== FOOTER ===== */
-footer{
-  text-align:center;
-  padding:40px;
-  color:var(--muted);
-  border-top:1px solid var(--border);
+/* ═══════════════════════════════════════════
+   PHILOSOPHY — full-width split
+   ═══════════════════════════════════════════ */
+.philosophy {
+  padding: 14vh 0;
+  background: var(--bg);
+  position: relative;
+}
+.philosophy::before {
+  content: '';
+  position: absolute; top: 0; left: 6%; right: 6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--linen) 20%, var(--linen) 80%, transparent);
+}
+.phil-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+.phil-left {
+  padding: 0 6% 0 6%;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid var(--linen);
+}
+.phil-quote {
+  font-family: var(--serif2);
+  font-size: clamp(2rem, 3.5vw, 4.5rem);
+  font-weight: 300; line-height: 1.25;
+  letter-spacing: -0.015em; font-style: italic;
+  color: var(--ink);
+}
+.phil-quote strong {
+  font-style: normal; font-weight: 400;
+  display: block; color: var(--copper);
+}
+.phil-rule { width: 40px; height: 1px; background: var(--sand); margin: 2.5rem 0; }
+.phil-right {
+  padding: 0 6% 0 6%;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 2rem;
+}
+.phil-body-p { margin-bottom: 1.2rem; }
+
+/* stats 2×2 */
+.stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; margin-top: 2rem;
+  background: var(--linen);
+}
+.stat {
+  background: var(--bg);
+  padding: 1.7rem;
+  transition: background 0.35s;
+}
+.stat:hover { background: var(--bg-soft); }
+.stat-n {
+  font-family: var(--serif);
+  font-size: 2.8rem; font-weight: 400; color: var(--copper); line-height: 1;
+}
+.stat-d {
+  font-size: 0.56rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--smoke); margin-top: 0.4rem;
+}
+
+/* ═══════════════════════════════════════════
+   COLLECTION — editorial asymmetric
+   ═══════════════════════════════════════════ */
+.collection {
+  padding: 14vh 6%;
+  background: var(--bg-soft);
+  position: relative;
+}
+.collection::before {
+  content: '';
+  position: absolute; top: 0; left: 6%; right: 6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--linen) 20%, var(--linen) 80%, transparent);
+}
+.col-head {
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: end; gap: 3rem; margin-bottom: 5.5rem;
+}
+.col-intro { font-size: 0.74rem; line-height: 2.15; color: var(--smoke); max-width: 300px; }
+
+/* editorial product grid */
+.col-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 0.75rem;
+}
+.col-stack { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* PRODUCT PANELS */
+.prod {
+  position: relative; overflow: hidden;
+  background: var(--bg-warm);
+}
+.prod-img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+  /* cinematic warm grade */
+  filter: sepia(0.15) saturate(0.85) contrast(1.08) brightness(0.88);
+  transition: transform 1.5s var(--expo), filter 0.6s;
+}
+.prod:hover .prod-img {
+  transform: scale(1.05);
+  filter: sepia(0.10) saturate(0.9) contrast(1.05) brightness(0.9);
+}
+/* elegant overlay: cream at top, dark at bottom */
+.prod-veil {
+  position: absolute; inset: 0;
+  background: linear-gradient(170deg, rgba(245,240,232,0.08) 0%, transparent 35%, rgba(26,18,8,0.88) 100%);
+  pointer-events: none; z-index: 1;
+}
+.prod-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.8rem 2rem;
+  z-index: 2;
+}
+.prod-origin {
+  font-size: 0.54rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 0.5rem;
+}
+.prod-name {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.8vw, 2.1rem);
+  font-weight: 400; line-height: 1.05; color: var(--bg);
+  transition: color 0.3s;
+}
+.prod:hover .prod-name { color: var(--gold); }
+.prod-notes {
+  font-size: 0.65rem; color: rgba(245,240,232,0.55);
+  margin-top: 0.35rem; letter-spacing: 0.02em;
+}
+.prod-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(245,240,232,0.1);
+}
+.prod-price {
+  font-family: var(--serif);
+  font-size: 1.3rem; font-weight: 400; color: var(--gold);
+}
+.prod-btn {
+  font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--bg); border: 1px solid rgba(245,240,232,0.2);
+  padding: 0.55rem 1.05rem;
+  transition: background 0.3s, border-color 0.3s;
+  font-family: var(--sans);
+}
+.prod-btn:hover {
+  background: rgba(245,240,232,0.1);
+  border-color: rgba(245,240,232,0.35);
+}
+/* sizes */
+.prod-main { aspect-ratio: 5/7; }
+.prod-sm   { aspect-ratio: 1/1.1; }
+
+/* wide fourth */
+.prod-wide {
+  margin-top: 0.75rem;
+  position: relative; overflow: hidden;
+  background: var(--bg-warm);
+  aspect-ratio: 21/7; min-height: 170px;
+  display: flex;
+}
+.prod-wide .prod-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+}
+.prod-wide .prod-veil {
+  background: linear-gradient(90deg, rgba(26,18,8,0.9) 28%, transparent 65%);
+}
+.prod-wide .prod-info {
+  width: 40%; top: 0; bottom: 0;
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+/* card tilt effect */
+.prod, .prod-wide {
+  transition: transform 0.05s linear;
+}
+
+/* ═══════════════════════════════════════════
+   ORIGIN — full-bleed editorial pair
+   ═══════════════════════════════════════════ */
+.origin { background: var(--bg); position: relative; }
+.origin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 640px;
+}
+.origin-visual {
+  position: relative; overflow: hidden;
+}
+.origin-img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: sepia(0.2) saturate(0.8) contrast(1.08) brightness(0.82);
+  transition: transform 1.2s var(--expo);
+}
+.origin-visual:hover .origin-img { transform: scale(1.04); }
+/* right gradient fade to bg */
+.origin-visual::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 50%, var(--bg) 100%);
+  pointer-events: none;
+}
+/* watermark */
+.origin-wm {
+  position: absolute; bottom: 1.5rem; left: 2.5rem; z-index: 5;
+  font-family: var(--serif);
+  font-size: clamp(5rem, 12vw, 9rem); font-weight: 400;
+  color: rgba(26,18,8,0.04); line-height: 1; letter-spacing: -0.05em;
+  pointer-events: none;
+}
+.origin-content {
+  padding: 7rem 8% 7rem 6%;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--bg);
+}
+.origin-body { color: var(--smoke); margin-top: 1.8rem; }
+.origin-rule { width: 36px; height: 1px; background: var(--sand); margin: 2.5rem 0; }
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--smoke); font-weight: 400;
+  transition: color 0.3s, gap 0.35s var(--expo);
+}
+.link-arrow:hover { color: var(--ink); gap: 1.1rem; }
+
+/* ═══════════════════════════════════════════
+   PROCESS — numbered craft steps
+   ═══════════════════════════════════════════ */
+.process {
+  padding: 14vh 6%;
+  background: var(--bg-dark);
+  position: relative;
+}
+.process-head {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: end; margin-bottom: 6rem;
+}
+.process-intro-text { color: rgba(245,240,232,0.45); }
+.process-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.step {
+  padding: 2.5rem 2.2rem;
+  border: 1px solid rgba(245,240,232,0.06);
+  position: relative; overflow: hidden;
+  transition: border-color 0.4s, background 0.4s;
+}
+.step::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% 100%, rgba(196,137,61,0.07), transparent 70%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.step:hover { border-color: rgba(196,137,61,0.2); }
+.step:hover::before { opacity: 1; }
+.step-n {
+  font-family: var(--serif);
+  font-size: 3.5rem; font-weight: 400;
+  color: rgba(196,137,61,0.18); line-height: 1;
+  margin-bottom: 1.5rem;
+  transition: color 0.4s;
+}
+.step:hover .step-n { color: rgba(196,137,61,0.35); }
+.step-h {
+  font-family: var(--serif);
+  font-size: 1.45rem; font-weight: 400;
+  color: var(--bg); margin-bottom: 0.7rem; line-height: 1.1;
+}
+.step-p {
+  font-size: 0.73rem; line-height: 2;
+  color: rgba(245,240,232,0.4); font-weight: 300;
+}
+
+/* ═══════════════════════════════════════════
+   SENSORY — big type typographic moment
+   ═══════════════════════════════════════════ */
+.sensory {
+  padding: 16vh 6%;
+  background: var(--bg-soft);
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+.sensory::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(196,137,61,0.07) 0%, transparent 70%);
+}
+.sensory-inner { position: relative; z-index: 1; }
+.sensory-eyebrow {
+  display: flex; align-items: center; justify-content: center; gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+.sensory-eyebrow::before, .sensory-eyebrow::after {
+  content: ''; display: block; width: 36px; height: 1px; background: var(--sand);
+}
+.sensory-eyebrow span {
+  font-size: 0.53rem; letter-spacing: 0.36em; text-transform: uppercase; color: var(--smoke);
+}
+.sensory-h {
+  font-family: var(--serif);
+  font-size: clamp(6rem, 14vw, 20rem);
+  font-weight: 400; line-height: 0.84;
+  color: var(--ink); letter-spacing: -0.04em;
+}
+.sensory-h em {
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(140,107,66,0.4);
+}
+.sensory-sub {
+  font-size: 0.74rem; line-height: 2.15; color: var(--smoke);
+  max-width: 380px; margin: 3rem auto 0;
+}
+.flavor-wrap {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 0.45rem; margin-top: 4rem;
+}
+.flavor {
+  font-size: 0.58rem; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--smoke); padding: 0.5rem 1.5rem;
+  border: 1px solid var(--linen);
+  transition: all 0.35s var(--ease);
+}
+.flavor:hover {
+  border-color: var(--copper); color: var(--ink);
+  background: rgba(140,107,66,0.06);
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIAL
+   ═══════════════════════════════════════════ */
+.testimonial {
+  padding: 12vh 6%;
+  background: var(--bg);
+  border-top: 1px solid var(--linen);
+  display: grid; grid-template-columns: 0.4fr 1fr;
+  gap: 7rem; align-items: center;
+}
+.tl-src {
+  font-family: var(--serif);
+  font-size: 2.6rem; font-weight: 400;
+  color: var(--linen); line-height: 1.15; letter-spacing: 0.04em;
+}
+.tl-q {
+  font-family: var(--serif2);
+  font-size: clamp(1.6rem, 2.8vw, 3.5rem);
+  font-weight: 300; line-height: 1.3;
+  color: var(--ink); font-style: italic;
+}
+.tl-attr {
+  margin-top: 1.8rem;
+  font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--smoke);
+}
+
+/* ═══════════════════════════════════════════
+   NEWSLETTER
+   ═══════════════════════════════════════════ */
+.newsletter {
+  padding: 14vh 6%;
+  background: var(--bg-dark);
+  position: relative; overflow: hidden;
+}
+.newsletter::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(196,137,61,0.07), transparent 65%);
+}
+.nl-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8rem; align-items: center;
+  position: relative; z-index: 1;
+}
+.nl-h {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5vw, 6.5rem);
+  font-weight: 400; line-height: 0.9;
+  letter-spacing: -0.03em; color: var(--bg);
+}
+.nl-h em { font-style: italic; color: var(--amber); }
+.nl-body { color: rgba(245,240,232,0.4); margin-top: 1.5rem; }
+.nl-right {}
+.nl-hint {
+  font-size: 0.6rem; letter-spacing: 0.16em;
+  color: rgba(245,240,232,0.35); margin-bottom: 2rem;
+}
+.nl-input {
+  background: transparent; border: none;
+  border-bottom: 1px solid rgba(245,240,232,0.18);
+  padding: 1rem 0; width: 100%;
+  color: var(--bg); font-family: var(--sans);
+  font-size: 0.82rem; font-weight: 300;
+  letter-spacing: 0.04em; outline: none;
+  transition: border-color 0.4s;
+}
+.nl-input::placeholder { color: rgba(245,240,232,0.25); }
+.nl-input:focus { border-color: var(--amber); }
+.nl-submit {
+  margin-top: 1.8rem;
+  display: inline-flex; align-items: center; gap: 1rem;
+  padding: 1.05rem 2.4rem;
+  background: transparent;
+  border: 1px solid rgba(245,240,232,0.22);
+  color: var(--bg); font-family: var(--sans);
+  font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase;
+  position: relative; overflow: hidden;
+  transition: border-color 0.4s;
+}
+.nl-submit::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--copper);
+  transform: translateX(-101%);
+  transition: transform 0.55s var(--expo);
+}
+.nl-submit span { position: relative; z-index: 1; }
+.nl-submit:hover::before { transform: translateX(0); }
+.nl-submit:hover { border-color: var(--copper); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+footer {
+  padding: 6vh 6% 4vh;
+  background: var(--bg-dark);
+  border-top: 1px solid rgba(245,240,232,0.05);
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem; padding-bottom: 5vh;
+  border-bottom: 1px solid rgba(245,240,232,0.05);
+}
+.f-logo {
+  font-family: var(--serif);
+  font-size: 1.9rem; font-weight: 400;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--bg);
+}
+.f-tagline {
+  font-size: 0.67rem; letter-spacing: 0.03em;
+  color: rgba(245,240,232,0.3); line-height: 2;
+  margin-top: 0.9rem; max-width: 250px;
+}
+.f-col h5 {
+  font-size: 0.52rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--amber); font-weight: 400; margin-bottom: 1.4rem;
+}
+.f-col a {
+  display: block; font-size: 0.7rem; color: rgba(245,240,232,0.35);
+  margin-bottom: 0.7rem; letter-spacing: 0.02em; font-weight: 300;
+  transition: color 0.3s, padding-left 0.3s var(--expo);
+}
+.f-col a:hover { color: var(--bg); padding-left: 5px; }
+.footer-bot {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 3vh;
+}
+.f-copy { font-size: 0.57rem; letter-spacing: 0.1em; color: rgba(245,240,232,0.2); }
+.f-soc { display: flex; gap: 2rem; }
+.f-soc a {
+  font-size: 0.57rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(245,240,232,0.25); transition: color 0.3s;
+}
+.f-soc a:hover { color: var(--amber); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-left { padding-top: 18vh; min-height: 100vh; padding-right: 6%; }
+  .hero-right { min-height: 55vh; }
+  .hero-divider-v { display: none; }
+  .phil-inner { grid-template-columns: 1fr; }
+  .phil-left { padding-right: 6%; border-right: none; border-bottom: 1px solid var(--linen); padding-bottom: 4rem; }
+  .phil-right { padding-top: 4rem; }
+  .col-head { grid-template-columns: 1fr; }
+  .origin-grid { grid-template-columns: 1fr; }
+  .origin-visual { aspect-ratio: 16/9; }
+  .origin-visual::after { background: linear-gradient(180deg, transparent 50%, var(--bg) 100%); }
+  .process-head { grid-template-columns: 1fr; gap: 2rem; }
+  .process-layout { grid-template-columns: 1fr; }
+  .testimonial { grid-template-columns: 1fr; gap: 2.5rem; }
+  .nl-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+@media (max-width: 768px) {
+  nav { padding: 1.4rem 5%; }
+  .nav-links { display: none; }
+  .hero-left { padding-left: 5%; padding-right: 5%; }
+  .hero-title { font-size: clamp(3.8rem, 14vw, 7rem); }
+  .hero-right { display: none; }
+  .col-grid { grid-template-columns: 1fr; }
+  .prod-main, .prod-sm { aspect-ratio: 4/5; }
+  .prod-wide { aspect-ratio: 4/3; }
+  .prod-wide .prod-info { width: 65%; }
+  .sensory-h { font-size: clamp(4.5rem, 17vw, 10rem); }
+  .process-layout { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  footer { padding-left: 5%; padding-right: 5%; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bot { flex-direction: column; gap: 1.2rem; }
+  .collection, .philosophy, .sensory, .newsletter { padding-left: 5%; padding-right: 5%; }
+  .origin-content { padding: 4rem 5%; }
+  .process { padding-left: 5%; padding-right: 5%; }
 }
 </style>
 </head>
-
 <body>
 
-<!-- NAV -->
+<!-- ─── NAV ─────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Coffetto</a>
+  <div class="nav-links">
+    <a href="#philosophy">Philosophy</a>
+    <a href="#collection">Collection</a>
+    <a href="#origin">Origin</a>
+    <a href="#process">Craft</a>
+  </div>
+  <a href="#newsletter" class="nav-btn">Reserve Access</a>
+</nav>
 
-<!-- HERO -->
-<div class="hero">
-  <div>
-    <h1>The Modern<br> Coffee Ritual</h1>
-    <p>Single-origin coffee redefined with precision roasting, minimalism, and clarity of taste.</p>
+<!-- ─── HERO ─────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-top-rule"></div>
+  <div class="hero-bg-text" aria-hidden="true">Coffetto</div>
 
-    <div class="cta">
-      <button class="btn primary">Explore Coffee</button>
-      <button class="btn">Our Process</button>
+  <div class="hero-grid">
+
+    <!-- LEFT -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot"></div>
+        <span>Harvest 2025 &nbsp;·&nbsp; Single Origin Microlots</span>
+      </div>
+
+      <div class="hero-title-wrap">
+        <h1 class="hero-title">
+          <span class="line-1">The quiet</span>
+          <span class="line-2">art of</span>
+          <span class="line-3">rare coffee</span>
+        </h1>
+      </div>
+
+      <div class="hero-info-row">
+        <p class="hero-sub">
+          Not extracted. Not brewed. Composed — one origin, one expression, one irreducible moment.
+        </p>
+        <a href="#collection" class="hero-cta">
+          <span>Explore</span>
+          <svg width="13" height="11" viewBox="0 0 13 11" fill="none">
+            <path d="M1 5.5h11M7.5 1l4.5 4.5L7.5 10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
     </div>
+
+    <!-- VERTICAL DIVIDER -->
+    <div class="hero-divider-v"></div>
+
+    <!-- RIGHT — coffee visual -->
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <!-- Floating beans -->
+        <div class="hero-beans">
+          <!-- bean 1 -->
+          <div class="bean b1">
+            <svg width="26" height="36" viewBox="0 0 26 36" fill="none">
+              <ellipse cx="13" cy="18" rx="11" ry="16" fill="#7A4520" stroke="#A06030" stroke-width="0.5"/>
+              <path d="M13 4Q15.5 18 13 32" stroke="#4A2010" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- bean 2 -->
+          <div class="bean b2">
+            <svg width="32" height="44" viewBox="0 0 32 44" fill="none">
+              <ellipse cx="16" cy="22" rx="13" ry="19" fill="#5C3015" stroke="#8A4820" stroke-width="0.5" transform="rotate(-22 16 22)"/>
+              <path d="M16 5Q18 22 16 39" stroke="#3A1A08" stroke-width="1.5" fill="none" stroke-linecap="round" transform="rotate(-22 16 22)"/>
+            </svg>
+          </div>
+          <!-- bean 3 -->
+          <div class="bean b3">
+            <svg width="20" height="28" viewBox="0 0 20 28" fill="none">
+              <ellipse cx="10" cy="14" rx="8" ry="12" fill="#6B3A18" stroke="#906030" stroke-width="0.5" transform="rotate(14 10 14)"/>
+              <path d="M10 3Q12 14 10 25" stroke="#3A1A08" stroke-width="1.2" fill="none" stroke-linecap="round" transform="rotate(14 10 14)"/>
+            </svg>
+          </div>
+          <!-- bean 4 -->
+          <div class="bean b4">
+            <svg width="28" height="38" viewBox="0 0 28 38" fill="none">
+              <ellipse cx="14" cy="19" rx="11.5" ry="17" fill="#4A2510" stroke="#7A4025" stroke-width="0.5" transform="rotate(-30 14 19)"/>
+              <path d="M14 4Q16 19 14 34" stroke="#301508" stroke-width="1.3" fill="none" stroke-linecap="round" transform="rotate(-30 14 19)"/>
+            </svg>
+          </div>
+          <!-- bean 5 -->
+          <div class="bean b5">
+            <svg width="22" height="30" viewBox="0 0 22 30" fill="none">
+              <ellipse cx="11" cy="15" rx="9" ry="13" fill="#8B4A22" stroke="#B06535" stroke-width="0.5" transform="rotate(8 11 15)"/>
+              <path d="M11 3Q13 15 11 27" stroke="#4A2010" stroke-width="1.2" fill="none" stroke-linecap="round" transform="rotate(8 11 15)"/>
+            </svg>
+          </div>
+          <!-- bean 6 -->
+          <div class="bean b6">
+            <svg width="18" height="24" viewBox="0 0 18 24" fill="none">
+              <ellipse cx="9" cy="12" rx="7" ry="10.5" fill="#3D2010" stroke="#6B3820" stroke-width="0.5" transform="rotate(28 9 12)"/>
+              <path d="M9 2Q11 12 9 22" stroke="#2A1008" stroke-width="1.1" fill="none" stroke-linecap="round" transform="rotate(28 9 12)"/>
+            </svg>
+          </div>
+        </div>
+
+        <img
+          id="coffeeImg"
+          class="hero-coffee-img"
+          src="https://static.vecteezy.com/system/resources/thumbnails/034/765/320/small_2x/ai-generated-coffee-cup-with-splash-free-png.png"
+          alt="Coffetto — artisan pour"
+        />
+      </div>
+
+      <!-- score badge -->
+      <div class="hero-right-text">
+        <div class="hero-right-label">Coffee Review Score</div>
+        <div class="hero-right-score">94</div>
+        <div class="hero-right-score-label">Harvest 2025</div>
+      </div>
+
+      <!-- year + line -->
+      <div class="hero-year">
+        <div class="hero-year-inner">
+          <div class="hero-year-line"></div>
+          <div class="hero-year-num">Est. 2018</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- scroll cue -->
+  <div class="hero-scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- ─── TICKER ───────────────────────────── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">Ethiopia Gesha Natural</span>
+    <span class="ticker-item">Colombia Granja Paraiso</span>
+    <span class="ticker-item">Kenya Kiambu AA</span>
+    <span class="ticker-item">Panama Esmeralda</span>
+    <span class="ticker-item">Rwanda Muhondo</span>
+    <span class="ticker-item">Guatemala Huehuetenango</span>
+    <span class="ticker-item">Yemen Haraaz</span>
+    <span class="ticker-item">Ethiopia Gesha Natural</span>
+    <span class="ticker-item">Colombia Granja Paraiso</span>
+    <span class="ticker-item">Kenya Kiambu AA</span>
+    <span class="ticker-item">Panama Esmeralda</span>
+    <span class="ticker-item">Rwanda Muhondo</span>
+    <span class="ticker-item">Guatemala Huehuetenango</span>
+    <span class="ticker-item">Yemen Haraaz</span>
   </div>
 </div>
 
-<!-- FEATURES -->
-<section id="about">
-  <h2 style="text-align:center;margin-bottom:20px;">Why Coffetto</h2>
+<!-- ─── PHILOSOPHY ───────────────────────── -->
+<section class="philosophy" id="philosophy">
+  <div class="phil-inner">
 
-  <div class="grid">
-    <div class="card">
-      <i class="fa-solid fa-seedling"></i>
-      <h3>Direct Sourcing</h3>
-      <p style="color:var(--muted)">Farm-to-cup transparency with ethical partnerships.</p>
+    <div class="phil-left rv">
+      <div class="label-tag"><span>Manifesto</span></div>
+      <p class="phil-quote">
+        In an age of abundance,<br>we practice
+        <strong>radical restraint.</strong>
+      </p>
+      <div class="phil-rule"></div>
+      <a href="#origin" class="link-arrow">Read our story →</a>
     </div>
 
-    <div class="card">
-      <i class="fa-solid fa-fire"></i>
-      <h3>Precision Roast</h3>
-      <p style="color:var(--muted)">Small-batch roasting for peak flavor control.</p>
+    <div class="phil-right rv d2">
+      <div>
+        <p class="body-txt phil-body-p">
+          Coffetto exists at the intersection of soil and ceremony. We work with fewer than twelve farms globally — not for exclusivity, but for intimacy. Every bean carries a provenance, every roast a memory.
+        </p>
+        <p class="body-txt">
+          We believe coffee is not a commodity. It is a living archive of place, season, and human hands. Our role is to translate that archive faithfully, without addition.
+        </p>
+      </div>
+      <div class="stats rv d3">
+        <div class="stat">
+          <div class="stat-n">12</div>
+          <div class="stat-d">Partner farms</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">4</div>
+          <div class="stat-d">Generational ties</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">72h</div>
+          <div class="stat-d">Roast rest min.</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">0</div>
+          <div class="stat-d">Flavour additives</div>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <i class="fa-solid fa-droplet"></i>
-      <h3>Clean Extraction</h3>
-      <p style="color:var(--muted)">Balanced brewing for clarity and sweetness.</p>
-    </div>
   </div>
 </section>
 
-<!-- PRODUCTS -->
-<section id="coffee">
-  <h2 style="text-align:center;margin-bottom:20px;">Signature Coffee</h2>
-
-  <div class="products">
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd">
-      <div class="info">
-        <h3>Ethiopia Gesha</h3>
-        <p style="color:var(--muted)">Floral, citrus, tea-like</p>
-        <p class="price">$38.90</p>
-      </div>
+<!-- ─── COLLECTION ───────────────────────── -->
+<section class="collection" id="collection">
+  <div class="col-head">
+    <div class="rv">
+      <div class="label-tag"><span>Current Offering</span></div>
+      <h2 class="display-h">
+        Harvest<br>
+        <em>Collection</em><br>
+        '25
+      </h2>
     </div>
-
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e">
-      <div class="info">
-        <h3>Colombia Reserve</h3>
-        <p style="color:var(--muted)">Chocolate, caramel, apple</p>
-        <p class="price">$29.90</p>
-      </div>
-    </div>
-
-    <div class="product">
-      <img src="https://cdn.shopify.com/s/files/1/0484/7475/1135/files/Holistic_Roaster_Swiss_Water_Process_-_Press_Release_-_Image_4.jpg?v=1769553857">
-      <div class="info">
-        <h3>Swiss Water Decaf</h3>
-        <p style="color:var(--muted)">Smooth, nutty, balanced</p>
-        <p class="price">$32.90</p>
-      </div>
-    </div>
+    <p class="col-intro body-txt rv d2">
+      Three microlots. Three continents. Each lot limited to 80 kg of green — traceable to the individual tree row on a named parcel.
+    </p>
   </div>
-</section>
 
-<!-- PROCESS -->
-<section id="process">
-  <h2 style="text-align:center;margin-bottom:20px;">Craft Process</h2>
-
-  <div class="timeline">
-    <div class="step">
-      <b>01</b>
-      <div>
-        <h4>Hand Selection</h4>
-        <p style="color:var(--muted)">Only ripe cherries selected manually.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <b>02</b>
-      <div>
-        <h4>Fermentation</h4>
-        <p style="color:var(--muted)">Controlled environment for flavor depth.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <b>03</b>
-      <div>
-        <h4>Roasting</h4>
-        <p style="color:var(--muted)">Precision roast curves per origin.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NEWSLETTER -->
-<section id="contact">
-  <div class="newsletter">
+  <div class="col-grid rv-s d1">
+    <!-- Col 1: hero card -->
     <div>
-      <h3>Join the Coffee Club</h3>
-      <p style="color:var(--muted)">Exclusive drops and early access.</p>
+      <div class="prod prod-main">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=85" alt="Ethiopia Gesha" loading="lazy"/>
+        <div class="prod-veil"></div>
+        <div class="prod-info">
+          <div class="prod-origin">Ethiopia · Yirgacheffe · Natural</div>
+          <h3 class="prod-name">Gesha 1931</h3>
+          <p class="prod-notes">Jasmine · bergamot · honeydew · tea rose</p>
+          <div class="prod-row">
+            <span class="prod-price">$38.90</span>
+            <a href="#" class="prod-btn">250g →</a>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div style="display:flex;gap:10px;flex:1;align-items:center;">
-      <input placeholder="Email address">
-      <button>Join</button>
+    <!-- Col 2: stacked -->
+    <div class="col-stack">
+      <div class="prod prod-sm">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Kenya AA" loading="lazy"/>
+        <div class="prod-veil"></div>
+        <div class="prod-info">
+          <div class="prod-origin">Kenya · Kiambu · Double-washed</div>
+          <h3 class="prod-name">Kiambu AA</h3>
+          <p class="prod-notes">Black currant · bourbon · citrus</p>
+          <div class="prod-row">
+            <span class="prod-price">$34.90</span>
+            <a href="#" class="prod-btn">250g →</a>
+          </div>
+        </div>
+      </div>
+      <div class="prod prod-sm">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85" alt="Colombia Reserve" loading="lazy"/>
+        <div class="prod-veil"></div>
+        <div class="prod-info">
+          <div class="prod-origin">Colombia · Huila · Anaerobic</div>
+          <h3 class="prod-name">Granja Reserve</h3>
+          <p class="prod-notes">Caramel · red apple · cocoa nib</p>
+          <div class="prod-row">
+            <span class="prod-price">$28.90</span>
+            <a href="#" class="prod-btn">250g →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wide 4th -->
+  <div class="prod-wide rv d2">
+    <img class="prod-img" src="https://images.pexels.com/photos/29112474/pexels-photo-29112474.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=600&w=1600" alt="Nocturne Decaf" loading="lazy"/>
+    <div class="prod-veil"></div>
+    <div class="prod-info">
+      <div class="prod-origin">Brazil · Cerrado · Swiss Water</div>
+      <h3 class="prod-name" style="font-size: clamp(1.5rem,2.5vw,2.8rem);">Nocturne Decaf</h3>
+      <p class="prod-notes">Toffee · almond · raisin · silky weight</p>
+      <div class="prod-row">
+        <span class="prod-price">$32.90</span>
+        <a href="#" class="prod-btn">250g →</a>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ─── ORIGIN ───────────────────────────── -->
+<section class="origin" id="origin">
+  <div class="origin-grid">
+    <div class="origin-visual rv-l">
+      <img class="origin-img"
+        src="https://images.pexels.com/photos/29799615/pexels-photo-29799615.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1200"
+        alt="Coffee farm — single origin" loading="lazy"/>
+      <div class="origin-wm" aria-hidden="true">2025</div>
+    </div>
+    <div class="origin-content">
+      <div class="rv">
+        <div class="label-tag"><span>Origin Journey</span></div>
+        <h2 class="display-h">
+          Rooted in<br>
+          <em>altitude</em><br>
+          &amp; trust
+        </h2>
+      </div>
+      <div class="origin-rule rv d1"></div>
+      <p class="body-txt origin-body rv d2">
+        We trace every lot to GPS-tagged parcels at elevations above 1,800m. Our relationships are not transactional — they span generations. We visit each farm no less than twice a year, not to audit, but to learn.
+      </p>
+      <p class="body-txt rv d3" style="margin-top:0;">
+        The land speaks. We listen. Then we roast with the restraint of translators, not authors.
+      </p>
+      <a href="#collection" class="link-arrow rv d4" style="margin-top:2.5rem;">Explore provenance →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROCESS ──────────────────────────── -->
+<section class="process" id="process">
+  <div class="process-head">
+    <div class="rv">
+      <div class="label-tag" style="--copper:rgba(196,137,61,1)"><span style="color:rgba(196,137,61,0.7)">Craft</span></div>
+      <h2 class="display-h" style="color:var(--bg)">
+        Every decision<br>is <em>deliberate</em>
+      </h2>
+    </div>
+    <p class="body-txt process-intro-text rv d2">
+      We don't chase trends. We follow the logic of each bean — its altitude, varietal, soil — and let that logic determine every intervention downstream.
+    </p>
+  </div>
+
+  <div class="process-layout">
+    <div class="step rv">
+      <div class="step-n">01</div>
+      <h4 class="step-h">Hand Selection</h4>
+      <p class="step-p">Only fully ripe cherries pass our grading. Pickers receive a premium per kilogram of selectively-harvested, defect-free fruit — not per day.</p>
+    </div>
+    <div class="step rv d1">
+      <div class="step-n">02</div>
+      <h4 class="step-h">Controlled Fermentation</h4>
+      <p class="step-p">Anaerobic or extended washing — determined per lot. Controlled temperature, measured Brix levels, timed to the hour.</p>
+    </div>
+    <div class="step rv d2">
+      <div class="step-n">03</div>
+      <h4 class="step-h">Solar Drying — 18–24 Days</h4>
+      <p class="step-p">Raised African beds, 4 cm depth maximum. Turned every 90 minutes during daylight. Covered at dawn. No mechanical drying. Ever.</p>
+    </div>
+    <div class="step rv d3">
+      <div class="step-n">04</div>
+      <h4 class="step-h">Precision Roasting</h4>
+      <p class="step-p">Loring S15 roaster. Origin-specific profiles logged to 0.1 °C precision. A minimum 72-hour degassing rest before any cup leaves our hands.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SENSORY ───────────────────────────── -->
+<section class="sensory" id="sensory">
+  <div class="sensory-inner">
+    <div class="sensory-eyebrow rv">
+      <span>Tasting Notes</span>
+    </div>
+    <h2 class="sensory-h rv d1">
+      Taste<br>
+      <em>memory</em>
+    </h2>
+    <p class="sensory-sub body-txt rv d2">
+      We score every lot blind before release. No aesthetic, no marketing — only the cup. If it doesn't move us, it doesn't move.
+    </p>
+    <div class="flavor-wrap rv d3">
+      <span class="flavor">Jasmine</span>
+      <span class="flavor">Bergamot</span>
+      <span class="flavor">Black Currant</span>
+      <span class="flavor">Lychee</span>
+      <span class="flavor">Cocoa Nib</span>
+      <span class="flavor">Honeydew</span>
+      <span class="flavor">Red Apple</span>
+      <span class="flavor">Verbena</span>
+      <span class="flavor">Toffee</span>
+      <span class="flavor">Almond</span>
+      <span class="flavor">Tea Rose</span>
+      <span class="flavor">Citrus Zest</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIAL ──────────────────────── -->
+<section class="testimonial" id="testimonial">
+  <div class="tl-src rv-l">Coffee<br>Review</div>
+  <div class="rv d2">
+    <blockquote class="tl-q">
+      "Not just coffee — an education in patience and terroir. Every bag is a composed argument for slowing down."
+    </blockquote>
+    <p class="tl-attr">— Nina K., Head of Sensory &nbsp;·&nbsp; 2025 Harvest Review</p>
+  </div>
+</section>
+
+<!-- ─── NEWSLETTER ───────────────────────── -->
+<section class="newsletter" id="newsletter">
+  <div class="nl-grid">
+    <div class="rv">
+      <div class="label-tag" style="--copper:rgba(196,137,61,1)"><span style="color:rgba(196,137,61,0.8)">First Access</span></div>
+      <h2 class="nl-h">
+        Reserve your<br>
+        <em>allocation</em>
+      </h2>
+      <p class="body-txt nl-body">
+        Microlots sell out within hours of release. Members receive 48-hour pre-sale access, detailed terroir notes, and a guaranteed allocation — no cart racing.
+      </p>
+    </div>
+    <div class="nl-right rv d2">
+      <p class="nl-hint">Join 1,200+ subscribers. No noise, only rare drops.</p>
+      <input type="email" class="nl-input" id="nlEmail" placeholder="your@email.com"/>
+      <div>
+        <button class="nl-submit" id="nlBtn">
+          <span>Secure Access</span>
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+            <path d="M1 5h10M7 1l4 4-4 4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ───────────────────────────── -->
 <footer>
-  © 2026 Coffetto — crafted for modern coffee culture
+  <div class="footer-top">
+    <div>
+      <div class="f-logo">Coffetto</div>
+      <p class="f-tagline">Rare coffee ateliers. Single-origin microlots from twelve partner farms across three continents. No compromises, no additions.</p>
+    </div>
+    <div class="f-col">
+      <h5>Collection</h5>
+      <a href="#">Gesha 1931</a>
+      <a href="#">Granja Reserve</a>
+      <a href="#">Kiambu AA</a>
+      <a href="#">Nocturne Decaf</a>
+    </div>
+    <div class="f-col">
+      <h5>Atelier</h5>
+      <a href="#">Philosophy</a>
+      <a href="#">Craft Process</a>
+      <a href="#">Origin Maps</a>
+      <a href="#">Cupping Notes</a>
+    </div>
+    <div class="f-col">
+      <h5>Connect</h5>
+      <a href="#">Instagram</a>
+      <a href="#">Newsletter</a>
+      <a href="#">Press</a>
+      <a href="#">Trade Inquiry</a>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span class="f-copy">© 2026 Coffetto — Rare Coffee Ateliers. All lots strictly limited.</span>
+    <div class="f-soc">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">YouTube</a>
+    </div>
+  </div>
 </footer>
 
+<script>
+/* ─── NAV SCROLL ───────────────────────── */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 80);
+}, { passive: true });
+
+/* ─── REVEAL ON SCROLL ──────────────────── */
+const rvEls = document.querySelectorAll('.rv, .rv-l, .rv-r, .rv-s');
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+rvEls.forEach(el => rvObs.observe(el));
+
+/* ─── HERO MOUSE PARALLAX ───────────────── */
+const cImg = document.getElementById('coffeeImg');
+let mx = 0, my = 0, tx = 0, ty = 0;
+window.addEventListener('mousemove', e => {
+  mx = (e.clientX / window.innerWidth - 0.5) * -16;
+  my = (e.clientY / window.innerHeight - 0.5) * -11;
+}, { passive: true });
+(function loop() {
+  tx += (mx - tx) * 0.07;
+  ty += (my - ty) * 0.07;
+  if (cImg) cImg.style.marginLeft = tx * 0.5 + 'px';
+  requestAnimationFrame(loop);
+})();
+
+/* ─── PRODUCT TILT ──────────────────────── */
+document.querySelectorAll('.prod, .prod-wide').forEach(card => {
+  let raf;
+  card.addEventListener('mousemove', e => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = card.getBoundingClientRect();
+      const cx = ((e.clientX - r.left) / r.width - 0.5) * 5;
+      const cy = ((e.clientY - r.top)  / r.height - 0.5) * 5;
+      card.style.transform = `perspective(900px) rotateX(${-cy}deg) rotateY(${cx}deg)`;
+    });
+  });
+  card.addEventListener('mouseleave', () => {
+    cancelAnimationFrame(raf);
+    card.style.transform = '';
+  });
+});
+
+/* ─── SMOOTH ANCHORS ────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (!id || id === '#') return;
+    const el = document.querySelector(id);
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+/* ─── NEWSLETTER ────────────────────────── */
+const nlInput = document.getElementById('nlEmail');
+const nlBtn   = document.getElementById('nlBtn');
+nlBtn.addEventListener('click', () => {
+  const v = nlInput.value.trim();
+  if (!v || !v.includes('@')) {
+    nlInput.style.borderBottomColor = 'rgba(200,80,80,0.5)';
+    nlInput.placeholder = 'Please enter a valid email';
+    nlInput.value = '';
+    setTimeout(() => {
+      nlInput.style.borderBottomColor = '';
+      nlInput.placeholder = 'your@email.com';
+    }, 2500);
+    return;
+  }
+  const sp = nlBtn.querySelector('span');
+  sp.textContent = 'Access Secured ✓';
+  nlBtn.style.cssText = 'border-color:rgba(100,160,110,0.4);color:rgba(140,200,150,0.9);';
+  nlInput.value = '';
+  setTimeout(() => {
+    sp.textContent = 'Secure Access';
+    nlBtn.style.cssText = '';
+  }, 4000);
+});
+
+/* ─── TICKER PAUSE ON HOVER ─────────────── */
+const tickerInner = document.querySelector('.ticker-inner');
+document.querySelector('.ticker').addEventListener('mouseenter', () => tickerInner.style.animationPlayState = 'paused');
+document.querySelector('.ticker').addEventListener('mouseleave', () => tickerInner.style.animationPlayState = 'running');
+</script>
 </body>
 </html>
